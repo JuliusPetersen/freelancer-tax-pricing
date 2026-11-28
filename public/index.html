@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What should a tax advisor cost a German freelancer?</title>
+<meta name="description" content="Independent pricing and capacity model for an advisor-backed tax package for VAT-registered sole proprietors in Germany, built on the StBVV 2025 fee frames, live market prices and Destatis data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4F7F3; --ink: #17231F; --ink-2: #44564F; --field: #E2ECE4; --rule: #B7CABD; --gap: #FFFFFF;
+  --software: #1F8A5B; --advisor: #2F5DB0; --focus: #2F5DB0;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #13201B; --ink: #E6EEE9; --ink-2: #A9BAB2; --field: #1E2E28; --rule: #3B5148; --gap: #182821;
+  --software: #2FA772; --advisor: #5B86DB; --focus: #8FB0F0;
+} }
+:root[data-theme="dark"] {
+  --paper: #13201B; --ink: #E6EEE9; --ink-2: #A9BAB2; --field: #1E2E28; --rule: #3B5148; --gap: #182821;
+  --software: #2FA772; --advisor: #5B86DB; --focus: #8FB0F0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+main { padding: 0 16px 64px; }
+.col { max-width: 44rem; margin: 0 auto; }
+.wide { max-width: 64rem; margin: 0 auto; }
+h1 { font-weight: 800; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -0.025em; margin: 56px 0 20px; max-width: 18ch; }
+h2 { font-weight: 700; font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.01em; margin: 56px 0 12px; }
+h3 { font-weight: 700; font-size: 1.05rem; margin: 28px 0 6px; }
+p, li { max-width: 68ch; }
+a { color: var(--ink); text-decoration-color: var(--advisor); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lead { font-size: 1.2rem; line-height: 1.5; }
+.byline { color: var(--ink-2); font-size: 0.95rem; }
+small, .note { color: var(--ink-2); font-size: 0.9rem; }
+
+/* Price ladder */
+.ladder { margin: 28px auto 0; }
+.ladder-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.bands { display: flex; flex-wrap: wrap; gap: 6px; }
+.bands button { font: inherit; font-size: 0.9rem; padding: 6px 12px; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; }
+.bands button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; color: var(--ink-2); margin: 10px 0 0; padding: 0; list-style: none; }
+.legend span { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.chart-wrap { position: relative; }
+svg text { fill: var(--ink-2); font: 400 13px "Public Sans", system-ui, sans-serif; }
+svg .lbl { fill: var(--ink); }
+svg .floor-lbl { fill: var(--ink); font-weight: 700; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 0.85rem; line-height: 1.35; padding: 8px 10px; border-radius: 6px; max-width: 260px; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+
+/* Form */
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 14px 20px; background: var(--field); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; margin: 16px 0; }
+.form label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; }
+.form input, .form select { width: 100%; font: inherit; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; }
+.form .hint { font-size: 0.8rem; color: var(--ink-2); margin-top: 3px; }
+.err { color: var(--ink); background: var(--field); border-left: 4px solid var(--advisor); padding: 8px 12px; margin: 8px 0; }
+.err:empty { display: none; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+tfoot td { font-weight: 700; border-bottom: 0; }
+.table-scroll { overflow-x: auto; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 20px; margin-top: 18px; }
+.tier { border-top: 3px solid var(--ink); padding-top: 10px; }
+.tier dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 8px 0 0; }
+.tier dt { color: var(--ink-2); }
+.tier dd { margin: 0; text-align: right; font-weight: 500; }
+.verdict { margin-top: 8px; font-size: 0.95rem; }
+details { border-top: 1px solid var(--rule); padding: 10px 0; }
+summary { cursor: pointer; font-weight: 500; }
+ol.recs { padding-left: 1.3rem; }
+ol.recs li { margin-bottom: 12px; }
+footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px; }
+@media (max-width: 560px) { body { font-size: 16px; } h1 { margin-top: 32px; } th, td { padding: 6px 6px; } }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<div class="col">
+  <h1>What should a tax advisor cost a German freelancer?</h1>
+  <p class="lead">Taxfix has put Expert for VAT-registered self-employed people on a waitlist, without a price. This is an outside-in model for that decision. It shows the legal fee floor, what the market charges, how much advisor time each price pays for, and how the price has to be split under professional rules.</p>
+  <p class="byline">Independent work sample by <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon. Not affiliated with or endorsed by Taxfix. Public sources only, as of 28 November 2026.</p>
+</div>
+
+<section class="wide ladder" aria-labelledby="ladder-title">
+  <div class="ladder-head">
+    <h2 id="ladder-title" style="margin:0">Monthly prices for VAT-registered sole proprietors</h2>
+    <div class="bands" role="group" aria-label="Turnover band for the legal floor"></div>
+  </div>
+  <ul class="legend">
+    <li><span style="border:2px solid var(--software)"></span>Software, you file yourself</li>
+    <li><span style="background:var(--advisor)"></span>A real Steuerberater does the work</li>
+    <li><span style="background:var(--ink);border-radius:1px;width:3px"></span>Legal minimum fee (StBVV) plus €19.99 platform fee, for the chosen turnover band</li>
+  </ul>
+  <div class="chart-wrap"><svg id="ladder" role="img" aria-labelledby="ladder-desc" width="100%"></svg><div class="tip" id="tip" role="status"></div></div>
+  <p id="ladder-desc" class="note">Net prices per month, checked on 28 November 2026. Ranges run from the cheapest to the dearest plan. The table under the chart lists every offer with its source.</p>
+  <details><summary>Show the offers as a table</summary><div class="table-scroll"><table id="offers-table"></table></div></details>
+</section>
+
+<div class="col">
+  <h2>What I would recommend</h2>
+  <ol class="recs">
+    <li><strong>Price Expert by turnover band and keep the advisor's share at or above the legal minimum for that band.</strong> For a freelancer with 50,000 to 100,000 euro turnover the StBVV minimum for bookkeeping, VAT returns, EÜR and income tax return is about €68 a month. Priced there, the fee never needs the § 4a test for undercutting the statutory fee, and advisors see a number they recognise. Taxfix's own fee comes on top.</li>
+    <li><strong>Add a middle tier between Essentials and Expert.</strong> The client keeps doing the books in Essentials and an advisor files the annual returns. Its legal floor is about €30 a month for the same freelancer, so around €50 with the platform fee. That is where an Essentials customer would upgrade, and it needs fewer advisor hours per client. With advisor numbers flat at 89,549, hours are the scarce input.</li>
+    <li><strong>Show Taxfix's fee apart from the advisor's fee.</strong> § 9 StBerG bans any share of fees for passing on a mandate. The platform has to earn for its software and service, at a price that stands on its own. A share of the refund also does not fit a monthly product, and § 9a limits fees tied to a refund.</li>
+    <li><strong>Measure advisor minutes before fixing the price.</strong> Have partner advisors time 20 annual closes built from Essentials data, then test three prices on the waitlist. The model below turns those minutes into an hourly rate for the advisor and a capacity number.</li>
+  </ol>
+  <p class="note">Kontist shows the band can be reached and also how hard it is. Its tax service started at €149 a month, later €99, with a €79 offer, and only for Kontist Premium account holders. Its main pages now point to partner firms instead.</p>
+
+  <h2 id="calc-title">Try a profile</h2>
+  <p>Enter one freelancer or trader. The fees follow the StBVV text. Hours and costs are your assumptions and say so.</p>
+  <form class="form" id="profile" novalidate aria-labelledby="calc-title">
+    <div><label for="turnover">Net turnover per year (€)</label><input id="turnover" inputmode="numeric" value="60000"><div class="hint">VAT-liable sales, net</div></div>
+    <div><label for="expenses">Business expenses per year (€)</label><input id="expenses" inputmode="numeric" value="21000"><div class="hint">Net. Fees move little with this</div></div>
+    <div><label for="kind">Type of income</label><select id="kind"><option value="free">Freelancer (selbständige Arbeit)</option><option value="trade">Trader (Gewerbe, files GewSt)</option></select></div>
+    <div><label for="platform">Taxfix platform fee (€ per month)</label><input id="platform" inputmode="decimal" value="19.99"><div class="hint">Default is today's Essentials price</div></div>
+    <div><label for="hoursAnnual">Advisor hours per client, annual returns only</label><input id="hoursAnnual" inputmode="decimal" value="3"><div class="hint">Assumption. Measure it</div></div>
+    <div><label for="hoursFull">Advisor hours per client, full service</label><input id="hoursFull" inputmode="decimal" value="8"><div class="hint">Assumption. Measure it</div></div>
+  </form>
+  <div class="err" id="err" role="alert"></div>
+  <div class="table-scroll"><table id="fees"></table></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="note" id="capacity"></p>
+
+  <h2>How many people this is for</h2>
+  <p>Sole proprietors who filed VAT pre-returns in 2024, by turnover. The floors use the band's midpoint and expenses at 35% of turnover. At 25% or 50% they move by less than €3 a month.</p>
+  <div class="table-scroll"><table id="segments"></table></div>
+  <p class="note">Source: Destatis, Umsatzsteuerstatistik (Voranmeldungen) 2024, table 73311. Businesses up to 22,000 euro turnover are not counted there. Bands above 500,000 euro usually need a balance sheet and are left out.</p>
+
+  <h2>Rules that shape the price</h2>
+  <ul>
+    <li><strong>Only a Steuerberater may do the work.</strong> Tax help for others is reserved to advisors and their firms (§§ 2, 3 StBerG). Lohnsteuerhilfevereine may not help members with business or self-employed income or VAT-liable sales (§ 13 Abs. 3 StBerG).</li>
+    <li><strong>Fixed prices are allowed, in text form.</strong> The agreement needs Textform, its own heading, the scope of work and a note that higher or lower fees can be agreed (§ 4 StBVV).</li>
+    <li><strong>Going below the statutory fee is allowed out of court</strong>, if the fee stays appropriate to work, responsibility and liability risk (§ 4a StBVV).</li>
+    <li><strong>No referral cut.</strong> Giving or taking part of a fee for passing on a mandate is banned (§ 9 StBerG). Outsiders may not share in an advisory firm's profit (§ 55a StBerG). How Taxfix and Tax Ventures split Expert fees today is not public.</li>
+    <li><strong>Clients may book for themselves.</strong> Help in one's own tax affairs is not tax help, so Essentials stays software. The advisor tiers start where the advisor files.</li>
+  </ul>
+
+  <h2>How I would test it before setting the price</h2>
+  <h3>Advisor time study, two weeks</h3>
+  <p>Partner advisors time 20 annual closes built from Essentials data and 10 from a typical client folder. Go ahead with the middle tier if the median close takes less than half the full-service time. If it doesn't, the tier saves no capacity and the case for it is only price.</p>
+  <h3>Price test on the waitlist, four weeks</h3>
+  <p>Split new waitlist sign-ups into three groups that see one price each for the same scope, for example €79, €99 and €119 for full service in the 50k to 100k band. Measure the share who book a call or pay a deposit, not the share who leave an email. Pick the highest price whose conversion stays within a fifth of the lowest.</p>
+  <h3>Five talks with freelancers who left an advisor</h3>
+  <p>Ask what they paid, what made them leave, and what they would hand over again. Freelancers who already pay an advisor tell you more about willingness to pay than people who never had one.</p>
+
+  <h2>Not validated yet</h2>
+  <ul>
+    <li>Advisor hours per client. The defaults of 3 and 8 hours are my assumptions, not data.</li>
+    <li>Whether partner advisors accept fees near the StBVV minimum. The model shows their hourly rate so the question can be asked with numbers.</li>
+    <li>Willingness to pay. I have not spoken to freelancers or advisors for this page yet.</li>
+    <li>Taxfix's current fee split and launch plans. Taxfix may already be further along than this page assumes.</li>
+    <li>The model treats all turnover at 19% VAT and profit as the trade income for GewSt. Real cases differ.</li>
+    <li>This is not tax or legal advice. The fee split needs a professional law check.</li>
+  </ul>
+
+  <h2>What exists already</h2>
+  <p>Several free StBVV calculators estimate what an advisor may charge one client (for example smart-rechner.de, steuerschroeder.de, Norman). None that I found turns the fee frames into a platform price, an advisor hourly rate per price and a capacity number. I searched 17 queries across company pages, competitors, product directories, GitHub and forums on 28 November 2026. The full log is in the repository.</p>
+
+  <h2>Sources and files</h2>
+  <ul id="sources">
+    <li><a href="https://www.gesetze-im-internet.de/stbgebv/">StBVV</a> on gesetze-im-internet.de, Anlagen 1 to 3 as of BGBl. 2025 I Nr. 105. The tables in this page are read from the official XML.</li>
+    <li><a href="https://www.gesetze-im-internet.de/stberg/">StBerG</a>, §§ 2, 3, 9, 9a, 13 and 55a.</li>
+    <li><a href="https://taxfix.de/umsatzsteuerpflichtig-steuerberater/">Taxfix Expert for VAT-registered self-employed</a> (waitlist, no price, seen 28 Nov 2026) and <a href="https://taxfix.de/en/offer-for-self-employed/">Taxfix press release</a> of 18 March 2026 (€19.99 a month).</li>
+    <li>Destatis, <a href="https://www.destatis.de/DE/Themen/Staat/Steuern/Umsatzsteuer/Methoden/Erlaeuterungen/voranmeldung-aktuell.html">Umsatzsteuerstatistik (Voranmeldungen) 2024</a>, statistical report table 73311.</li>
+    <li>Bundessteuerberaterkammer, <a href="https://www.bstbk.de/downloads/bstbk/ebooks/Berufsstatistik-2025.pdf">Berufsstatistik 2025</a>: 89,549 Steuerberater on 1 January 2026.</li>
+    <li>DATEV, <a href="https://www.datev.de/content/dam/markenassets/themen-und-produktgruppen/neu--nichtmitglieder/kanzleimanagement.pdf">Kanzleimanagement</a>: about 1,250 productive hours per person and year.</li>
+    <li>Price pages of every offer in the chart, linked in its table.</li>
+    <li><a href="freelancer-tax-pricing-model.xlsx">Excel model</a> with the same fee frames, tiers and scenarios. <a href="https://github.com/JuliusPetersen/freelancer-tax-pricing">Code and tests on GitHub</a>.</li>
+  </ul>
+</div>
+
+<footer class="col">
+  <p class="note">Made by Julius Petersen with Claude Code. Fee tables are extracted from the law text and checked by automated tests. Corrections are welcome on <a href="https://www.linkedin.com/in/julius-petersen-is">LinkedIn</a>.</p>
+</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
