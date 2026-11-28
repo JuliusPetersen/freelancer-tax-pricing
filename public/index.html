@@ -101,22 +101,22 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
     <li><span style="background:var(--ink);border-radius:1px;width:3px"></span>Legal minimum fee (StBVV) plus €19.99 platform fee, for the chosen turnover band</li>
   </ul>
   <div class="chart-wrap"><svg id="ladder" role="img" aria-labelledby="ladder-desc" width="100%"></svg><div class="tip" id="tip" role="status"></div></div>
-  <p id="ladder-desc" class="note">Net prices per month, checked on 28 November 2026. Ranges run from the cheapest to the dearest plan. The table under the chart lists every offer with its source.</p>
+  <p id="ladder-desc" class="note">Net prices per month, checked on 28 November 2026. Ranges run from the cheapest to the most expensive plan that fits. The table under the chart lists every offer with its source.</p>
   <details><summary>Show the offers as a table</summary><div class="table-scroll"><table id="offers-table"></table></div></details>
 </section>
 
 <div class="col">
   <h2>What I would recommend</h2>
   <ol class="recs">
-    <li><strong>Price Expert by turnover band and keep the advisor's share at or above the legal minimum for that band.</strong> For a freelancer with 50,000 to 100,000 euro turnover the StBVV minimum for bookkeeping, VAT returns, EÜR and income tax return is about €68 a month. Priced there, the fee never needs the § 4a test for undercutting the statutory fee, and advisors see a number they recognise. Taxfix's own fee comes on top.</li>
-    <li><strong>Add a middle tier between Essentials and Expert.</strong> The client keeps doing the books in Essentials and an advisor files the annual returns. Its legal floor is about €30 a month for the same freelancer, so around €50 with the platform fee. That is where an Essentials customer would upgrade, and it needs fewer advisor hours per client. With advisor numbers flat at 89,549, hours are the scarce input.</li>
-    <li><strong>Show Taxfix's fee apart from the advisor's fee.</strong> § 9 StBerG bans any share of fees for passing on a mandate. The platform has to earn for its software and service, at a price that stands on its own. A share of the refund also does not fit a monthly product, and § 9a limits fees tied to a refund.</li>
+    <li><strong>Price Expert by turnover band and keep the advisor's share at or above the legal minimum for that band.</strong> For a freelancer with 50,000 to 100,000 euro turnover the StBVV minimum for bookkeeping, VAT returns, EÜR and income tax return is about €68 a month, and about €79 for a trader who also files trade tax. Priced there, the fee never needs the § 4a test for undercutting the statutory fee, and advisors see a number they recognise. Taxfix's own fee comes on top.</li>
+    <li><strong>Add a middle tier between Essentials and Expert.</strong> The client keeps doing the books in Essentials and an advisor files the annual returns. Its legal floor is about €30 a month for the same freelancer, so around €50 with the platform fee. My guess is that Essentials customers would upgrade here and that it takes fewer advisor hours. The time study below tests the second point. With advisor numbers flat at 89,549, hours are the scarce input.</li>
+    <li><strong>Show Taxfix's fee apart from the advisor's fee.</strong> § 9 StBerG bans any share of fees for passing on a mandate. The safe reading is that Taxfix charges for its software and service at a price that stands on its own. This needs a legal check. A share of the refund also does not fit a monthly product, and § 9a limits fees tied to a refund.</li>
     <li><strong>Measure advisor minutes before fixing the price.</strong> Have partner advisors time 20 annual closes built from Essentials data, then test three prices on the waitlist. The model below turns those minutes into an hourly rate for the advisor and a capacity number.</li>
   </ol>
-  <p class="note">Kontist shows the band can be reached and also how hard it is. Its tax service started at €149 a month, later €99, with a €79 offer, and only for Kontist Premium account holders. Its main pages now point to partner firms instead.</p>
+  <p class="note">Kontist sold a tax service with its own advisory firm for €79 to €99 a month to its business account customers. Its main pages now send customers to partner firms, so I mark that offer as older in the chart.</p>
 
   <h2 id="calc-title">Try a profile</h2>
-  <p>Enter one freelancer or trader. The fees follow the StBVV text. Hours and costs are your assumptions and say so.</p>
+  <p>Enter one freelancer or trader. The fees follow the StBVV text. Advisor hours are assumptions and are marked as such.</p>
   <form class="form" id="profile" novalidate aria-labelledby="calc-title">
     <div><label for="turnover">Net turnover per year (€)</label><input id="turnover" inputmode="numeric" value="60000"><div class="hint">VAT-liable sales, net</div></div>
     <div><label for="expenses">Business expenses per year (€)</label><input id="expenses" inputmode="numeric" value="21000"><div class="hint">Net. Fees move little with this</div></div>
@@ -137,18 +137,18 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
 
   <h2>Rules that shape the price</h2>
   <ul>
-    <li><strong>Only a Steuerberater may do the work.</strong> Tax help for others is reserved to advisors and their firms (§§ 2, 3 StBerG). Lohnsteuerhilfevereine may not help members with business or self-employed income or VAT-liable sales (§ 13 Abs. 3 StBerG).</li>
+    <li><strong>Only a Steuerberater may do the work.</strong> Tax help for others is reserved to advisors and their firms, with narrow exceptions (§§ 2 to 4 StBerG). Lohnsteuerhilfevereine may not help members with business or self-employed income or VAT-liable sales (§ 4 Abs. 3 StBerG).</li>
     <li><strong>Fixed prices are allowed, in text form.</strong> The agreement needs Textform, its own heading, the scope of work and a note that higher or lower fees can be agreed (§ 4 StBVV).</li>
     <li><strong>Going below the statutory fee is allowed out of court</strong>, if the fee stays appropriate to work, responsibility and liability risk (§ 4a StBVV).</li>
     <li><strong>No referral cut.</strong> Giving or taking part of a fee for passing on a mandate is banned (§ 9 StBerG). Outsiders may not share in an advisory firm's profit (§ 55a StBerG). How Taxfix and Tax Ventures split Expert fees today is not public.</li>
-    <li><strong>Clients may book for themselves.</strong> Help in one's own tax affairs is not tax help, so Essentials stays software. The advisor tiers start where the advisor files.</li>
+    <li><strong>Clients may book for themselves.</strong> Tax help means work in someone else's affairs (§ 2 Abs. 2 StBerG), so Essentials stays software. The advisor tiers start where the advisor files.</li>
   </ul>
 
   <h2>How I would test it before setting the price</h2>
   <h3>Advisor time study, two weeks</h3>
   <p>Partner advisors time 20 annual closes built from Essentials data and 10 from a typical client folder. Go ahead with the middle tier if the median close takes less than half the full-service time. If it doesn't, the tier saves no capacity and the case for it is only price.</p>
   <h3>Price test on the waitlist, four weeks</h3>
-  <p>Split new waitlist sign-ups into three groups that see one price each for the same scope, for example €79, €99 and €119 for full service in the 50k to 100k band. Measure the share who book a call or pay a deposit, not the share who leave an email. Pick the highest price whose conversion stays within a fifth of the lowest.</p>
+  <p>Split new waitlist sign-ups into three groups that see one price each for the same scope, for example €89, €109 and €129 for full service in the 50k to 100k band, all at or above the €88 floor with platform fee. Measure the share who book a call or pay a deposit, not the share who leave an email. Pick the price with the highest revenue per sign-up, as long as the advisor still earns at least €66 an hour at the measured time.</p>
   <h3>Five talks with freelancers who left an advisor</h3>
   <p>Ask what they paid, what made them leave, and what they would hand over again. Freelancers who already pay an advisor tell you more about willingness to pay than people who never had one.</p>
 
@@ -168,8 +168,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
   <h2>Sources and files</h2>
   <ul id="sources">
     <li><a href="https://www.gesetze-im-internet.de/stbgebv/">StBVV</a> on gesetze-im-internet.de, Anlagen 1 to 3 as of BGBl. 2025 I Nr. 105. The tables in this page are read from the official XML.</li>
-    <li><a href="https://www.gesetze-im-internet.de/stberg/">StBerG</a>, §§ 2, 3, 9, 9a, 13 and 55a.</li>
-    <li><a href="https://taxfix.de/umsatzsteuerpflichtig-steuerberater/">Taxfix Expert for VAT-registered self-employed</a> (waitlist, no price, seen 28 Nov 2026) and <a href="https://taxfix.de/en/offer-for-self-employed/">Taxfix press release</a> of 18 March 2026 (€19.99 a month).</li>
+    <li><a href="https://www.gesetze-im-internet.de/stberg/">StBerG</a>, §§ 2, 3, 4, 9, 9a and 55a.</li>
+    <li><a href="https://taxfix.de/umsatzsteuerpflichtig-steuerberater/">Taxfix Expert for VAT-registered self-employed</a> (waitlist, no price, seen 28 Nov 2026) and <a href="https://taxfix.de/en/offer-for-self-employed/">Taxfix press release</a> of 18 March 2026 (€19.99 a month net).</li>
     <li>Destatis, <a href="https://www.destatis.de/DE/Themen/Staat/Steuern/Umsatzsteuer/Methoden/Erlaeuterungen/voranmeldung-aktuell.html">Umsatzsteuerstatistik (Voranmeldungen) 2024</a>, statistical report table 73311.</li>
     <li>Bundessteuerberaterkammer, <a href="https://www.bstbk.de/downloads/bstbk/ebooks/Berufsstatistik-2025.pdf">Berufsstatistik 2025</a>: 89,549 Steuerberater on 1 January 2026.</li>
     <li>DATEV, <a href="https://www.datev.de/content/dam/markenassets/themen-und-produktgruppen/neu--nichtmitglieder/kanzleimanagement.pdf">Kanzleimanagement</a>: about 1,250 productive hours per person and year.</li>

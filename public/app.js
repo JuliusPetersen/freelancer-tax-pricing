@@ -3,11 +3,11 @@ import { tiers, economics, advisorFte, segmentFloors, TIME_FEE_PER_HOUR, PRODUCT
 // Net prices per month, checked on 28 November 2026. Ranges: cheapest to dearest plan that fits a VAT-registered sole proprietor.
 const OFFERS = [
   { name: "Lexware Office", kind: "software", lo: 7.9, hi: 32.9, url: "https://www.lexware.de/preise/", note: "Bookkeeping and VAT pre-returns, no annual returns" },
-  { name: "Norman", kind: "software", lo: 9, hi: 35, url: "https://norman.finance/de/preise", note: "Max plan adds EÜR and income tax, filed by you" },
+  { name: "Norman", kind: "software", lo: 9, hi: 29, url: "https://norman.finance/de/preise", note: "Yearly billing. Max adds EÜR and income tax, filed by you" },
   { name: "Taxfix Essentials", kind: "software", lo: 19.99, hi: 19.99, url: "https://taxfix.de/en/offer-for-self-employed/", note: "Bookkeeping and VAT pre-returns via ELSTER" },
   { name: "sevdesk", kind: "software", lo: 25.9, hi: 34.9, url: "https://sevdesk.de/preise/", note: "Bookkeeping plans, advisor access only" },
   { name: "Accountable", kind: "software", lo: 29.9, hi: 59.9, url: "https://www.accountable.de/preise/", note: "Steuern to Max, yearly billing, returns filed by you" },
-  { name: "Kontist tax service", kind: "advisor", lo: 79, hi: 99, url: "https://kontist.com/en/product/steuerservice-test/", note: "Only with a Kontist Premium account. Main pages now point to partner firms" },
+  { name: "Kontist tax service (older)", kind: "advisor", lo: 79, hi: 99, url: "https://kontist.com/en/product/steuerservice-test/", note: "Older offer for Kontist account customers. Main pages now point to partner firms, so the current status is unclear" },
   { name: "b'steuern", kind: "advisor", lo: 159, hi: 374, url: "https://www.bsteuern.com/preise", note: "Einzelunternehmer, 12-month minimum, private income tax extra" },
   { name: "steuerberaten.de", kind: "advisor", lo: 250, hi: 250, url: "https://www.steuerberaten.de/preise/", note: "Often a flat 250 up to 200,000 euro turnover" },
 ];
@@ -149,7 +149,7 @@ function renderCalc() {
     tierView("Middle tier", "You book in the app. The advisor files EÜR, annual VAT and income tax returns.", t.annualOnly, hA) +
     tierView("Full service", "The advisor also does the books and all VAT pre-returns.", t.fullService, hF);
   const fteA = advisorFte(10000, hA), fteF = advisorFte(10000, hF);
-  $("capacity").textContent = `Capacity: 10,000 clients need about ${Math.round(fteA)} advisor full-time equivalents in the middle tier and ${Math.round(fteF)} in full service, at ${PRODUCTIVE_HOURS_PER_FTE.toLocaleString("en-GB")} productive hours per person and year (DATEV rule of thumb).`;
+  $("capacity").textContent = `10,000 clients need about ${Math.round(fteA)} advisor full-time equivalents in the middle tier and ${Math.round(fteF)} in full service, at ${PRODUCTIVE_HOURS_PER_FTE.toLocaleString("en-GB")} productive hours per person and year (DATEV rule of thumb). Not all of these hours need a Steuerberater.`;
 }
 $("profile").addEventListener("input", renderCalc);
 $("profile").addEventListener("change", renderCalc);

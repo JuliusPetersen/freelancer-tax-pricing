@@ -223,11 +223,11 @@ for j, h in enumerate(heads, 1):
     of.cell(1, j, h).font = BOLD
 offers = [
     ("Lexware Office", 7.9, 32.9, "You", "Bookkeeping and VAT pre-returns", "https://www.lexware.de/preise/"),
-    ("Norman", 9, 35, "You", "Max plan adds EÜR and income tax", "https://norman.finance/de/preise"),
+    ("Norman", 9, 29, "You", "Yearly billing; Max adds EÜR and income tax", "https://norman.finance/de/preise"),
     ("Taxfix Essentials", 19.99, 19.99, "You", "Bookkeeping and VAT pre-returns", "https://taxfix.de/en/offer-for-self-employed/"),
     ("sevdesk", 25.9, 34.9, "You", "Bookkeeping plans", "https://sevdesk.de/preise/"),
     ("Accountable", 29.9, 59.9, "You", "Steuern to Max, yearly billing", "https://www.accountable.de/preise/"),
-    ("Kontist tax service", 79, 99, "Steuerberater", "Only with Kontist Premium; main pages now point to partners", "https://kontist.com/en/product/steuerservice-test/"),
+    ("Kontist tax service (older)", 79, 99, "Steuerberater", "Older offer for Kontist account customers; main pages now point to partner firms", "https://kontist.com/en/product/steuerservice-test/"),
     ("b'steuern", 159, 374, "Steuerberater", "12-month minimum, private ESt extra", "https://www.bsteuern.com/preise"),
     ("steuerberaten.de", 250, 250, "Steuerberater", "Often flat up to 200,000 € turnover", "https://www.steuerberaten.de/preise/"),
     ("Taxfix Expert (VAT-registered)", None, None, "Steuerberater", "Waitlist, no price published", "https://taxfix.de/umsatzsteuerpflichtig-steuerberater/"),

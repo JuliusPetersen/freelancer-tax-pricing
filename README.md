@@ -10,12 +10,12 @@ Independent work sample by Julius Petersen, MSc student at Nova SBE, Lisbon. Not
 - The StBVV minimum for full service (books, VAT pre-returns, EÜR, annual VAT and income tax return) for a sole proprietor is about €48, €68, €109 and €159 a month in the four turnover bands from 22,000 to 500,000 euro. That is the price band where almost no offer with a real Steuerberater exists.
 - A middle tier, where the client books in the app and an advisor files the annual returns, has a floor of about €22 to €64 a month plus the platform fee.
 - Whether a price works is a question of advisor time. The calculator turns hours per client into the advisor's hourly rate and the number of advisors needed per 10,000 clients.
-- § 9 StBerG bans fees for passing on mandates, so the platform fee has to stand on its own next to the advisor's fee.
+- § 9 StBerG bans fees for passing on mandates. The safe reading is a platform fee that stands on its own next to the advisor's fee. This needs a legal check.
 
 ## How the idea changed
 I first planned to propose an advisor-backed annual package for VAT-registered freelancers. A check of Taxfix's own pages showed that exactly this package already exists as a waitlist page. So the project moved from proposing the product to helping price it.
 
-Two corrections while building: a hand calculation in the tests used the wrong Tabelle A row (36,000 euro falls in the row up to 40,000), and a research note cited the wrong paragraph for Lohnsteuerhilfevereine (it is § 13 Abs. 3 StBerG). The fee tables are now read straight from the official XML, and the tests check values against the law text.
+Two corrections while building: a hand calculation in the tests used the wrong Tabelle A row (36,000 euro falls in the row up to 40,000), and I once moved the rule on Lohnsteuerhilfevereine to § 13 StBerG after misreading a section boundary in the law XML. An independent review caught it. It is § 4 Abs. 3 StBerG. The fee tables are now read straight from the official XML, and the tests check values against the law text.
 
 ## Not validated yet
 - Advisor hours per client. The defaults of 3 and 8 hours are assumptions.
