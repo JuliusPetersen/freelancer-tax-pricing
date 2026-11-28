@@ -155,7 +155,7 @@ $("profile").addEventListener("input", renderCalc);
 $("profile").addEventListener("change", renderCalc);
 
 // ---------- Taxfix economics per full-service client ----------
-const PAYMENT_FEE = 0.02; // card and SEPA fees, assumption
+const PAYMENT_FEE = 0.02; // card and SEPA fees, a guess
 function renderPnl() {
   const err = $("pnl-err");
   const price = num("price"), advisorFee = num("advisorFee"), cost = num("cost"), cac = num("cac");
@@ -169,7 +169,7 @@ function renderPnl() {
   const rows = [
     ["Client pays per year", e.revenueYear],
     ["Advisor fee", -advisorFee],
-    ["Payment fees (2%)", -e.revenueYear * PAYMENT_FEE],
+    ["Payment fees (2%, a guess)", -e.revenueYear * PAYMENT_FEE],
     ["Taxfix cost to serve", -cost],
   ];
   $("pnl-out").innerHTML = `<tbody>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v < 0 ? "−" : ""}${euro(Math.abs(v))}</td></tr>`).join("")}</tbody>
