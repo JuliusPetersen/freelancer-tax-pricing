@@ -1,0 +1,6 @@
+{
+  "name": "freelancer-tax-pricing",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/" }
+}
