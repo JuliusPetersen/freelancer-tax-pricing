@@ -2,7 +2,7 @@
 
 Taxfix has put Expert for VAT-registered self-employed people on a waitlist, without a price. This repository is an outside-in model for that pricing decision. It joins the statutory fee frames of the StBVV, live market prices, Destatis counts of VAT filers and advisor hours into a price floor per turnover band, an hourly rate for the advisor and a capacity number.
 
-Live page: https://freelancer-tax-pricing.bot-pulse.workers.dev (not deployed yet)
+Live page: https://freelancer-tax-pricing.bot-pulse.workers.dev
 
 Independent work sample by Julius Petersen, MSc student at Nova SBE, Lisbon. Not affiliated with or endorsed by Taxfix. Public sources only, as of 28 November 2026. Not tax or legal advice.
 
