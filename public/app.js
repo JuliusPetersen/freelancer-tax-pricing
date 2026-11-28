@@ -111,15 +111,18 @@ const num = (id) => {
 function renderCalc() {
   const err = $("err");
   err.textContent = "";
+  const fail = (msg) => { err.textContent = msg; for (const id of ["fees", "tiers", "capacity"]) $(id).innerHTML = ""; };
   const turnover = num("turnover"), expenses = num("expenses"), platform = num("platform");
   const hA = num("hoursAnnual"), hF = num("hoursFull");
   const bad = [["turnover", turnover], ["expenses", expenses], ["platform fee", platform], ["hours for annual returns", hA], ["hours for full service", hF]]
     .filter(([, v]) => !(Number.isFinite(v) && v >= 0)).map(([k]) => k);
-  if (bad.length) { err.textContent = `Enter a number of zero or more for: ${bad.join(", ")}.`; return; }
+  if (bad.length) return fail(`Enter a number of zero or more for: ${bad.join(", ")}.`);
   let t;
   try { t = tiers({ turnover, expenses, gewerbe: $("kind").value === "trade" }); }
-  catch (e) { err.textContent = turnover > 600000 ? "This model covers up to 600,000 euro turnover. Above that most businesses need a balance sheet." : e.message; return; }
+  catch (e) { return fail(turnover > 600000 ? "This model covers turnover up to 600,000 euro. Enter a smaller amount." : e.message); }
 
+  if ($("kind").value === "trade" && (t.frames.profit > 80000 || turnover > 800000))
+    err.textContent = "Traders with more than 80,000 euro profit must keep double-entry books (§ 141 AO). The EÜR fees below then understate the work.";
   const rows = [...Object.values(t.frames.services), t.frames.books];
   $("fees").innerHTML =
     `<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">Statutory fee frames per year, net, before expenses (§ 16). Mid is the usual Mittelgebühr convention, not a legal value.</caption>` +

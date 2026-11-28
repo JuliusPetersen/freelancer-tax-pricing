@@ -48,6 +48,7 @@ small, .note { color: var(--ink-2); font-size: 0.9rem; }
 .legend span { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .chart-wrap { position: relative; }
 svg text { fill: var(--ink-2); font: 400 13px "Public Sans", system-ui, sans-serif; }
+svg .lbl, svg .floor-lbl { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
 svg .lbl { fill: var(--ink); }
 svg .floor-lbl { fill: var(--ink); font-weight: 700; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 0.85rem; line-height: 1.35; padding: 8px 10px; border-radius: 6px; max-width: 260px; opacity: 0; transition: opacity .12s; }
@@ -58,7 +59,7 @@ svg .floor-lbl { fill: var(--ink); font-weight: 700; }
 .form label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; }
 .form input, .form select { width: 100%; font: inherit; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; }
 .form .hint { font-size: 0.8rem; color: var(--ink-2); margin-top: 3px; }
-.err { color: var(--ink); background: var(--field); border-left: 4px solid var(--advisor); padding: 8px 12px; margin: 8px 0; }
+.err { color: var(--ink); background: var(--field); border: 1px solid var(--ink); border-radius: 6px; padding: 8px 12px; margin: 8px 0; font-weight: 500; }
 .err:empty { display: none; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -132,7 +133,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
   <h2>How many people this is for</h2>
   <p>Sole proprietors who filed VAT pre-returns in 2024, by turnover. The floors use the band's midpoint and expenses at 35% of turnover. At 25% or 50% they move by less than €3 a month.</p>
   <div class="table-scroll"><table id="segments"></table></div>
-  <p class="note">Source: Destatis, Umsatzsteuerstatistik (Voranmeldungen) 2024, table 73311. Businesses up to 22,000 euro turnover are not counted there. Bands above 500,000 euro usually need a balance sheet and are left out.</p>
+  <p class="note">Source: Destatis, Umsatzsteuerstatistik (Voranmeldungen) 2024, table 73311. Businesses up to 22,000 euro turnover are not counted there. Bands above 500,000 euro are left out. Traders with more than 80,000 euro profit or 800,000 euro turnover must keep double-entry books (§ 141 AO), so part of the upper bands falls outside this EÜR model. Freelancers are not affected by that rule.</p>
 
   <h2>Rules that shape the price</h2>
   <ul>
