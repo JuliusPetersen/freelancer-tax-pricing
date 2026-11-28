@@ -15,6 +15,7 @@ BOLD = Font(bold=True)
 INPUT = PatternFill("solid", fgColor="E2ECE4")
 EUR = '#,##0" €"'
 EUR2 = '#,##0.00" €"'
+red = PatternFill("solid", fgColor="F4C7C3")
 
 
 def name(ws, cell, nm):
@@ -92,6 +93,12 @@ inputs = [
     ("Productive hours per advisor and year (DATEV)", 1250, "productive_hours", "#,##0"),
     ("Lowest legal time fee per hour (§ 13 StBVV)", 66, "time_fee_min", EUR),
     ("Expense ratio for the segment sheet", 0.35, "expense_ratio", "0%"),
+    ("Full-service price per month (€)", 109, "price", EUR2),
+    ("Advisor fee inside that price per year (€, assumption)", 900, "advisor_fee", EUR),
+    ("Taxfix cost to serve per client and year (€, assumption)", 60, "cost_to_serve", EUR),
+    ("Payment fees (share of billings, assumption)", 0.02, "payment_fee", "0%"),
+    ("Cost to win a client (€, assumption)", 150, "cac", EUR),
+    ("Share of the 50k to 100k band reached (assumption)", 0.01, "reach", "0.0%"),
 ]
 inp["A1"], inp["B1"] = "Input", "Value"
 inp["A1"].font = inp["B1"].font = BOLD
@@ -110,14 +117,14 @@ inp.add_data_validation(dv2)
 dv2.add("B2")
 inp.column_dimensions["A"].width = 58
 inp.column_dimensions["B"].width = 16
-inp["A15"] = "Derived"
-inp["A15"].font = BOLD
+inp["A21"] = "Derived"
+inp["A21"].font = BOLD
 derived = [
     ("Profit", "=MAX(turnover-expenses,0)", "profit"),
     ("EÜR receipts incl. VAT", "=turnover*(1+vat)", "receipts"),
     ("EÜR expenses incl. VAT", "=expenses*(1+vat)", "outgoings"),
 ]
-for i, (label, f, nm) in enumerate(derived, 16):
+for i, (label, f, nm) in enumerate(derived, 22):
     inp.cell(i, 1, label)
     inp.cell(i, 2, f).number_format = EUR
     name(inp, f"B{i}", nm)
@@ -172,9 +179,36 @@ for i, (label, a, b, fmt) in enumerate(rows, 2):
 ts.column_dimensions["A"].width = 52
 ts.column_dimensions["B"].width = 26
 ts.column_dimensions["C"].width = 16
-red = PatternFill("solid", fgColor="F4C7C3")
 ts.conditional_formatting.add("B7:C7", CellIsRule(operator="lessThan", formula=["time_fee_min"], fill=red))
 ts["A12"] = "Red in row 7: the advisor earns less per hour than the lowest legal time fee. Raise the price or cut the hours."
+
+# ---- Taxfix P&L per full-service client
+pl = wb.create_sheet("Taxfix P&L", 4)
+pl["A1"], pl["B1"] = "Per full-service client and year", "€"
+pl["A1"].font = pl["B1"].font = BOLD
+plrows = [
+    ("Client pays", "=price*12", EUR),
+    ("Advisor fee", "=-advisor_fee", EUR),
+    ("Payment fees", "=-price*12*payment_fee", EUR),
+    ("Taxfix cost to serve", "=-cost_to_serve", EUR),
+    ("Taxfix contribution", "=SUM(B2:B5)", EUR),
+    ("Months to earn back the cost to win a client", '=IF(B6>0,cac/(B6/12),"never")', "0.0"),
+    ("Advisor fee per hour at the full-service hours", '=IF(hours_full>0,advisor_fee/hours_full,"n/a")', EUR),
+    ("Advisor fee vs legal minimum for the profile on Inputs", "=advisor_fee-Tiers!C2", EUR),
+    ("Clients at the chosen reach of the 50k to 100k band", "=ROUND(Segments!B3*reach,0)", "#,##0"),
+    ("Yearly billings at that reach", "=B10*B2", EUR),
+    ("Taxfix contribution at that reach", "=B10*B6", EUR),
+    ("Advisor FTE needed at that reach", "=B10*hours_full/productive_hours", "0.0"),
+]
+for i, (label, f, fmt) in enumerate(plrows, 2):
+    pl.cell(i, 1, label)
+    pl.cell(i, 2, f).number_format = fmt
+pl["B6"].font = pl["A6"].font = BOLD
+pl.column_dimensions["A"].width = 58
+pl.column_dimensions["B"].width = 18
+pl.conditional_formatting.add("B8", CellIsRule(operator="lessThan", formula=["time_fee_min"], fill=red))
+pl.conditional_formatting.add("B9", CellIsRule(operator="lessThan", formula=["0"], fill=red))
+pl["A15"] = "Red in row 8: advisor earns less than the lowest legal time fee. Red in row 9: advisor fee below the StBVV minimum, so the § 4a test applies."
 
 # ---- Scenarios: advisor hourly rate for full-service prices and hours
 sc = wb.create_sheet("Scenarios", 4)

@@ -154,6 +154,37 @@ function renderCalc() {
 $("profile").addEventListener("input", renderCalc);
 $("profile").addEventListener("change", renderCalc);
 
+// ---------- Taxfix economics per full-service client ----------
+const PAYMENT_FEE = 0.02; // card and SEPA fees, assumption
+function renderPnl() {
+  const err = $("pnl-err");
+  const price = num("price"), advisorFee = num("advisorFee"), cost = num("cost"), cac = num("cac");
+  const platform = num("platform"), hours = num("hoursFull");
+  const bad = [["price", price], ["advisor fee", advisorFee], ["cost to serve", cost], ["cost to win a client", cac]]
+    .filter(([, v]) => !(Number.isFinite(v) && v >= 0)).map(([k]) => k);
+  if (bad.length) { err.textContent = `Enter a number of zero or more for: ${bad.join(", ")}.`; $("pnl-out").innerHTML = $("pnl-size").textContent = ""; return; }
+  err.textContent = advisorFee > price * 12 ? "The advisor fee is higher than the yearly price. Taxfix would lose money on every client." : "";
+  const e = economics({ priceMonthly: price, advisorFeeYear: advisorFee, advisorHours: Number.isFinite(hours) ? hours : 0, platformCostYear: cost, paymentFeePct: PAYMENT_FEE });
+  const payback = e.contributionYear > 0 ? cac / (e.contributionYear / 12) : Infinity;
+  const rows = [
+    ["Client pays per year", e.revenueYear],
+    ["Advisor fee", -advisorFee],
+    ["Payment fees (2%)", -e.revenueYear * PAYMENT_FEE],
+    ["Taxfix cost to serve", -cost],
+  ];
+  $("pnl-out").innerHTML = `<tbody>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v < 0 ? "−" : ""}${euro(Math.abs(v))}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td>Taxfix contribution per client and year</td><td>${e.contributionYear < 0 ? "−" : ""}${euro(Math.abs(e.contributionYear))}</td></tr>
+    <tr><td>Months to earn back the cost to win a client</td><td>${Number.isFinite(payback) ? payback.toFixed(1) : "never"}</td></tr></tfoot>`;
+  const band = BANDS[1], clients = Math.round(band.soleProprietors * 0.01);
+  const fte = Number.isFinite(hours) ? advisorFte(clients, hours) : NaN;
+  $("pnl-size").textContent = `Scale check: 1% of the ${band.soleProprietors.toLocaleString("en-GB")} sole proprietors in the €50k to 100k band is ${clients.toLocaleString("en-GB")} clients. ` +
+    `That is ${euro(clients * e.revenueYear / 1e6, 1)} million in yearly billings, ${euro(clients * e.contributionYear / 1e6, 1)} million contribution for Taxfix` +
+    (Number.isFinite(fte) ? ` and about ${Math.round(fte)} advisor full-time equivalents at ${hours} hours per client.` : ".") +
+    (Number.isFinite(platform) && platform * 12 > e.platformFeeYear ? " Taxfix keeps less here than from an Essentials subscription alone." : "");
+}
+$("pnl").addEventListener("input", renderPnl);
+$("profile").addEventListener("input", renderPnl);
+
 // ---------- Segments ----------
 $("segments").innerHTML =
   `<thead><tr><th>Turnover band</th><th>Sole proprietors</th><th>Middle tier floor per month</th><th>Full service floor per month</th></tr></thead><tbody>` +
@@ -162,5 +193,6 @@ $("segments").innerHTML =
 
 drawLadder();
 renderCalc();
+renderPnl();
 let resizeTimer;
 window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawLadder, 120); });

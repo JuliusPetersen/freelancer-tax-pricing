@@ -9,6 +9,8 @@ Independent work sample by Julius Petersen, MSc student at Nova SBE, Lisbon. Not
 ## What it shows
 - The StBVV minimum for full service (books, VAT pre-returns, EÜR, annual VAT and income tax return) for a sole proprietor is about €48, €68, €109 and €159 a month in the four turnover bands from 22,000 to 500,000 euro. That is the price band where almost no offer with a real Steuerberater exists.
 - A middle tier, where the client books in the app and an advisor files the annual returns, has a floor of about €22 to €64 a month plus the platform fee.
+- Recommendation for the 50k to 100k band: about €109 a month for full service, between the €88 floor with platform fee and the cheapest current advisor package at €159. A per-client P&L shows what Taxfix keeps (about €322 a year with the default assumptions) and the payback on acquisition cost.
+- `public/price-test.html` is a mockup of one variant for the proposed three-price test. It is not a real offer and collects nothing.
 - Whether a price works is a question of advisor time. The calculator turns hours per client into the advisor's hourly rate and the number of advisors needed per 10,000 clients.
 - § 9 StBerG bans fees for passing on mandates. The safe reading is a platform fee that stands on its own next to the advisor's fee. This needs a legal check.
 

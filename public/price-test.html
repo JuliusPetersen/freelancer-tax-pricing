@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Price test mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #F4F7F3; --ink: #17231F; --ink-2: #44564F; --field: #E2ECE4; --rule: #B7CABD; --focus: #2F5DB0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #13201B; --ink: #E6EEE9; --ink-2: #A9BAB2; --field: #1E2E28; --rule: #3B5148; --focus: #8FB0F0; } }
+:root[data-theme="dark"] { --paper: #13201B; --ink: #E6EEE9; --ink-2: #A9BAB2; --field: #1E2E28; --rule: #3B5148; --focus: #8FB0F0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+main { max-width: 36rem; margin: 0 auto; padding: 24px 16px 64px; }
+.banner { border: 1px solid var(--ink); border-radius: 6px; padding: 10px 12px; font-size: 0.9rem; }
+h1 { font-weight: 800; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; margin: 32px 0 8px; }
+.price { font-size: 2.6rem; font-weight: 800; margin: 16px 0 0; }
+.price small { font-size: 1rem; font-weight: 400; color: var(--ink-2); }
+ul { padding-left: 1.2rem; }
+.card { background: var(--field); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; margin-top: 20px; }
+button { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 6px; border: 0; background: var(--ink); color: var(--paper); cursor: not-allowed; opacity: .75; }
+a { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.note { color: var(--ink-2); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="banner">Mockup for the price test on <a href="./">What should a tax advisor cost a German freelancer?</a> Not a real offer. Nothing on this page collects data. Variant B of three (€89, €109, €129).</p>
+  <h1>Your taxes, done by a real Steuerberater</h1>
+  <p>For freelancers and traders who charge VAT, with 50,000 to 100,000 euro turnover a year.</p>
+  <div class="card">
+    <p class="price">€109 <small>a month, plus VAT, billed monthly</small></p>
+    <ul>
+      <li>Your advisor does the books from your receipts and bank feed</li>
+      <li>Every VAT pre-return, sent after you approve it</li>
+      <li>EÜR, annual VAT return and income tax return. Trade tax if you need it</li>
+      <li>Questions answered in the app by the same advisor</li>
+    </ul>
+    <p class="note">Of the €109, the advisor's fee is shown on your fee agreement. The rest pays for the app.</p>
+    <button type="button" disabled aria-disabled="true">Book a 15-minute call</button>
+    <p class="note">In the live test this button books a call or takes a refundable deposit. That click, not an email sign-up, is the measure.</p>
+  </div>
+</main>
+</body>
+</html>

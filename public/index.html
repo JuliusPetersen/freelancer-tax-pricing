@@ -86,7 +86,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
 <main>
 <div class="col">
   <h1>What should a tax advisor cost a German freelancer?</h1>
-  <p class="lead">Taxfix has put Expert for VAT-registered self-employed people on a waitlist, without a price. This is an outside-in model for that decision. It shows the legal fee floor, what the market charges, how much advisor time each price pays for, and how the price has to be split under professional rules.</p>
+  <p class="lead">Taxfix has put Expert for VAT-registered self-employed people on a waitlist, without a price. This is an outside-in model for that decision. My answer for a freelancer with 50,000 to 100,000 euro turnover is about €109 a month for full service, a middle tier around €50, and Taxfix's fee shown apart from the advisor's.</p>
+  <p>The page shows the legal fee floor, what the market charges, how much advisor time each price pays for, what Taxfix keeps per client, and how the price has to be split under professional rules.</p>
   <p class="byline">Independent work sample by <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon. Not affiliated with or endorsed by Taxfix. Public sources only, as of 28 November 2026.</p>
 </div>
 
@@ -108,8 +109,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
 <div class="col">
   <h2>What I would recommend</h2>
   <ol class="recs">
-    <li><strong>Price Expert by turnover band and keep the advisor's share at or above the legal minimum for that band.</strong> For a freelancer with 50,000 to 100,000 euro turnover the StBVV minimum for bookkeeping, VAT returns, EÜR and income tax return is about €68 a month, and about €79 for a trader who also files trade tax. Priced there, the fee never needs the § 4a test for undercutting the statutory fee, and advisors see a number they recognise. Taxfix's own fee comes on top.</li>
-    <li><strong>Add a middle tier between Essentials and Expert.</strong> The client keeps doing the books in Essentials and an advisor files the annual returns. Its legal floor is about €30 a month for the same freelancer, so around €50 with the platform fee. My guess is that Essentials customers would upgrade here and that it takes fewer advisor hours. The time study below tests the second point. With advisor numbers flat at 89,549, hours are the scarce input.</li>
+    <li><strong>Launch full service at about €109 a month for the 50k to 100k band, and price by turnover band.</strong> The floor is €88: the StBVV minimum of about €68 for bookkeeping, VAT returns, EÜR and income tax return, plus today's €19.99 platform fee. For a trader who also files trade tax the minimum is about €79. The cheapest current package with a real advisor I found starts at €159 (b'steuern). Kontist's older offer was €79 to €99, tied to its business account. €109 sits between the floor and €159, leaves room to pay advisors above the minimum, and keeps the advisor's share clear of the § 4a test for undercutting the statutory fee. The price test below checks it.</li>
+    <li><strong>Add a middle tier between Essentials and Expert.</strong> The client keeps doing the books in Essentials and an advisor files the annual returns. Its legal floor is about €30 a month for the same freelancer, so around €50 with the platform fee. My guess is that Essentials customers would upgrade here and that it takes fewer advisor hours. The time study below tests the second point. With 89,549 Steuerberater, up only 0.6% in a year, hours are the scarce input.</li>
     <li><strong>Show Taxfix's fee apart from the advisor's fee.</strong> § 9 StBerG bans any share of fees for passing on a mandate. The safe reading is that Taxfix charges for its software and service at a price that stands on its own. This needs a legal check. A share of the refund also does not fit a monthly product, and § 9a limits fees tied to a refund.</li>
     <li><strong>Measure advisor minutes before fixing the price.</strong> Have partner advisors time 20 annual closes built from Essentials data, then test three prices on the waitlist. The model below turns those minutes into an hourly rate for the advisor and a capacity number.</li>
   </ol>
@@ -130,6 +131,18 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
   <div class="tiers" id="tiers"></div>
   <p class="note" id="capacity"></p>
 
+  <h3>What Taxfix keeps per full-service client</h3>
+  <p>The advisor's fee is paid out. Taxfix keeps the rest and carries its own cost of serving and winning the client. All four inputs are assumptions to replace with Taxfix's numbers.</p>
+  <form class="form" id="pnl" novalidate aria-label="Taxfix economics per client">
+    <div><label for="price">Full-service price (€ per month)</label><input id="price" inputmode="decimal" value="109"></div>
+    <div><label for="advisorFee">Advisor fee inside it (€ per year)</label><input id="advisorFee" inputmode="decimal" value="900"><div class="hint">Assumption. Above the legal minimum</div></div>
+    <div><label for="cost">Taxfix cost to serve (€ per year)</label><input id="cost" inputmode="decimal" value="60"><div class="hint">Assumption. Support, ELSTER, hosting</div></div>
+    <div><label for="cac">Cost to win a client (€)</label><input id="cac" inputmode="decimal" value="150"><div class="hint">Assumption. Lower from the Essentials base</div></div>
+  </form>
+  <div class="err" id="pnl-err" role="alert"></div>
+  <div class="table-scroll"><table id="pnl-out"></table></div>
+  <p class="note" id="pnl-size"></p>
+
   <h2>How many people this is for</h2>
   <p>Sole proprietors who filed VAT pre-returns in 2024, by turnover. The floors use the band's midpoint and expenses at 35% of turnover. At 25% or 50% they move by less than €3 a month.</p>
   <div class="table-scroll"><table id="segments"></table></div>
@@ -140,7 +153,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
     <li><strong>Only a Steuerberater may do the work.</strong> Tax help for others is reserved to advisors and their firms, with narrow exceptions (§§ 2 to 4 StBerG). Lohnsteuerhilfevereine may not help members with business or self-employed income or VAT-liable sales (§ 4 Abs. 3 StBerG).</li>
     <li><strong>Fixed prices are allowed, in text form.</strong> The agreement needs Textform, its own heading, the scope of work and a note that higher or lower fees can be agreed (§ 4 StBVV).</li>
     <li><strong>Going below the statutory fee is allowed out of court</strong>, if the fee stays appropriate to work, responsibility and liability risk (§ 4a StBVV).</li>
-    <li><strong>No referral cut.</strong> Giving or taking part of a fee for passing on a mandate is banned (§ 9 StBerG). Outsiders may not share in an advisory firm's profit (§ 55a StBerG). How Taxfix and Tax Ventures split Expert fees today is not public.</li>
+    <li><strong>No referral cut.</strong> Giving or taking part of a fee for passing on a mandate is banned (§ 9 StBerG). Outsiders may not share in an advisory firm's profit (§ 55a StBerG). Expert mandates go to Tax Ventures Steuerberatungsgesellschaft, the advisory firm behind the service. How Taxfix and Tax Ventures split the fee today is not public.</li>
     <li><strong>Clients may book for themselves.</strong> Tax help means work in someone else's affairs (§ 2 Abs. 2 StBerG), so Essentials stays software. The advisor tiers start where the advisor files.</li>
   </ul>
 
@@ -149,6 +162,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px;
   <p>Partner advisors time 20 annual closes built from Essentials data and 10 from a typical client folder. Go ahead with the middle tier if the median close takes less than half the full-service time. If it doesn't, the tier saves no capacity and the case for it is only price.</p>
   <h3>Price test on the waitlist, four weeks</h3>
   <p>Split new waitlist sign-ups into three groups that see one price each for the same scope, for example €89, €109 and €129 for full service in the 50k to 100k band, all at or above the €88 floor with platform fee. Measure the share who book a call or pay a deposit, not the share who leave an email. Pick the price with the highest revenue per sign-up, as long as the advisor still earns at least €66 an hour at the measured time.</p>
+  <p>A <a href="price-test.html">mockup of one test variant</a> shows what a sign-up would see. It is a sketch for the experiment, not a real offer.</p>
   <h3>Five talks with freelancers who left an advisor</h3>
   <p>Ask what they paid, what made them leave, and what they would hand over again. Freelancers who already pay an advisor tell you more about willingness to pay than people who never had one.</p>
 
